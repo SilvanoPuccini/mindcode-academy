@@ -112,6 +112,8 @@ jobs:
   integration-health-check:
     name: Integration - API Health Check
     runs-on: ubuntu-latest
+    env:
+      POSTGRES_PASSWORD: ci-only-password
     needs: [backend-tests]
 
     steps:
