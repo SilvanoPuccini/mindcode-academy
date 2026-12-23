@@ -42,7 +42,7 @@
 
 | Capa | Tecnología |
 |---|---|
-| Web | Next.js 15 (App Router) · React 19 · TypeScript estricto · SCSS Modules |
+| Web | Next.js 16 (App Router) · React 19 · TypeScript estricto · SCSS Modules |
 | API | FastAPI · SQLAlchemy 2.0 · Alembic · JWT |
 | Datos | PostgreSQL (Neon) |
 | Infra | Docker Compose (dev) · Vercel · Render · UV · Yarn |
@@ -52,7 +52,7 @@
 ```
 ┌────────────────────────────────────────────┐
 │                  CLIENTES                   │
-│   Next.js 15 ── Android (Kotlin) ── iOS    │
+│   Next.js 16 ── Android (Kotlin) ── iOS    │
 └───────────────────┬────────────────────────┘
                     │ REST + JWT/cookie
         ┌───────────▼────────────┐

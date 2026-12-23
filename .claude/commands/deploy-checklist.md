@@ -23,7 +23,7 @@ Verifica que el proyecto está listo para deployment a producción.
   docker-compose exec db pg_dump -U platziflix_user platziflix_db > backup_$(date +%Y%m%d).sql
   ```
 
-- [ ] **Seeds actualizados** (si aplica)
+- [ ] **Seeds actualizados** (solo desarrollo o staging: carga datos de prueba)
   ```bash
   cd Backend && make seed
   ```
@@ -183,11 +183,6 @@ Verifica que el proyecto está listo para deployment a producción.
 - [ ] **Code splitting**
   - [ ] Dynamic imports donde corresponde
   - [ ] Route-based code splitting
-
-- [ ] **Bundle analysis**
-  ```bash
-  yarn analyze
-  ```
 
 - [ ] **Lighthouse score > 90**
 
@@ -410,7 +405,7 @@ Verifica que el proyecto está listo para deployment a producción.
 3. **Ejecutar rollback**
    ```bash
    # Docker
-   docker-compose up -d --scale api=3 mindcode-academy-backend:v0.9.0
+   git checkout <tag-anterior> && docker-compose up -d --build api
 
    # Database rollback
    alembic downgrade -1

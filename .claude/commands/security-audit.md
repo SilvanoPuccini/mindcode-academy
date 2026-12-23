@@ -3,7 +3,7 @@ name: security-audit
 description: Auditoría de seguridad completa del proyecto
 ---
 
-Realiza una auditoría de seguridad exhaustiva del proyecto MindCode Academy.
+Realiza una auditoría de seguridad del proyecto MindCode Academy.
 
 # 🔐 SECURITY AUDIT - MINDCODE ACADEMY
 
@@ -23,15 +23,6 @@ Realiza una auditoría de seguridad exhaustiva del proyecto MindCode Academy.
 - `Backend/app/main.py` - Endpoints sin protección
 - `Backend/app/core/security.py` - (si existe)
 - `Backend/app/middleware/` - Middleware de auth
-
-**Issues conocidos**:
-```python
-# Backend/app/main.py línea 157-186
-# CRÍTICO: user_id no validado, cualquiera puede crear ratings
-@app.post("/courses/{course_id}/ratings")
-def add_course_rating(rating_data: RatingRequest, ...):
-    # No verifica que el user_id sea del usuario autenticado
-```
 
 ### 1.2 Input Validation
 
@@ -179,10 +170,7 @@ yarn audit
 npm audit
 ```
 
-**Arreglar vulnerabilities**:
-```bash
-yarn audit fix
-```
+**Arreglar vulnerabilities**: actualizar el paquete afectado con `yarn upgrade <paquete>`.
 
 ### 2.5 HTTPS & Security Headers
 
@@ -334,10 +322,7 @@ Genera el siguiente reporte:
 
 ## ✅ SECURITY BEST PRACTICES FOUND
 
-1. SQLAlchemy ORM previene SQL injection
-2. Soft deletes implementados
-3. Pydantic validation en API
-4. [Otros puntos positivos]
+1. [Prácticas verificadas en el código]
 
 ---
 
@@ -359,9 +344,7 @@ Genera el siguiente reporte:
 ## 🛡️ RECOMMENDATIONS
 
 ### Backend
-1. Implementar autenticación con JWT
-2. Agregar rate limiting
-3. Configurar CORS apropiadamente
+1. [Según los hallazgos]
 
 ### Frontend
 1. Implementar CSP headers

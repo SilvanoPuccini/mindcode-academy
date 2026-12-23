@@ -16,7 +16,7 @@ jobs:
         image: postgres:15
         env:
           POSTGRES_USER: platziflix_user
-          POSTGRES_PASSWORD: platziflix_password
+          POSTGRES_PASSWORD: ci-only-password
           POSTGRES_DB: platziflix_test
         ports:
           - 5432:5432
@@ -48,14 +48,14 @@ jobs:
 
       - name: Run Alembic migrations
         env:
-          DATABASE_URL: postgresql://platziflix_user:platziflix_password@localhost:5432/platziflix_test
+          DATABASE_URL: postgresql://platziflix_user:ci-only-password@localhost:5432/platziflix_test
         run: |
           cd Backend
           alembic -c app/alembic.ini upgrade head
 
       - name: Run Backend tests with coverage
         env:
-          DATABASE_URL: postgresql://platziflix_user:platziflix_password@localhost:5432/platziflix_test
+          DATABASE_URL: postgresql://platziflix_user:ci-only-password@localhost:5432/platziflix_test
         run: |
           cd Backend
           pytest app/tests/ -v --cov=app --cov-report=xml --cov-report=term-missing
@@ -112,6 +112,8 @@ jobs:
   integration-health-check:
     name: Integration - API Health Check
     runs-on: ubuntu-latest
+    env:
+      POSTGRES_PASSWORD: ci-only-password
     needs: [backend-tests]
 
     steps:
