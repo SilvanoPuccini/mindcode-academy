@@ -5,10 +5,10 @@ services:
     image: postgres:15
     environment:
       POSTGRES_USER: platziflix_user
-      POSTGRES_PASSWORD: platziflix_password
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in Backend/.env}
       POSTGRES_DB: platziflix_db
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
@@ -20,7 +20,7 @@ services:
       - ./app:/app/app
       - ./specs:/app/specs
     environment:
-      DATABASE_URL: postgresql://platziflix_user:platziflix_password@db:5432/platziflix_db
+      DATABASE_URL: postgresql://platziflix_user:${POSTGRES_PASSWORD}@db:5432/platziflix_db
     depends_on:
       - db
 
