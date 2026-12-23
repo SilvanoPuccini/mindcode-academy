@@ -4,7 +4,7 @@
 
 MindCode Academy es una plataforma de aprendizaje para desarrolladores con arquitectura multi-plataforma que incluye:
 - **Backend**: API REST con FastAPI + PostgreSQL
-- **Frontend**: Aplicación web con Next.js 15
+- **Frontend**: Aplicación web con Next.js 16
 - **Mobile**: Apps nativas Android (Kotlin) + iOS (Swift)
 
 ## Stack Tecnológico
@@ -19,7 +19,7 @@ MindCode Academy es una plataforma de aprendizaje para desarrolladores con arqui
 - **Puerto**: 8000
 
 ### Frontend (Next.js)
-- **Framework**: Next.js 15 (App Router)
+- **Framework**: Next.js 16 (App Router)
 - **React**: 19.0
 - **Lenguaje**: TypeScript
 - **Estilos**: SCSS + CSS Modules
@@ -33,9 +33,9 @@ MindCode Academy es una plataforma de aprendizaje para desarrolladores con arqui
 ## Estructura del Proyecto
 
 ```
-claude-code/
+mindcode-academy/
 ├── Backend/           # API FastAPI + PostgreSQL
-├── Frontend/          # Next.js 15 App
+├── Frontend/          # Next.js 16 App
 └── Mobile/
     ├── PlatziFlixAndroid/  # Kotlin App
     └── PlatziFlixiOS/      # Swift App
@@ -64,9 +64,9 @@ claude-code/
 
 ### Ratings (Sistema de Calificaciones)
 - `GET /courses/{id}/ratings` - Obtener ratings de un curso
-- `POST /courses/{id}/ratings` - Agregar rating (body: user_id, rating)
-- `PUT /courses/{id}/ratings/{user_id}` - Actualizar rating existente
-- `DELETE /courses/{id}/ratings/{user_id}` - Eliminar rating (soft delete)
+- `POST /courses/{id}/ratings` - Agregar rating (body: rating; el usuario sale del JWT)
+- `PUT /courses/{id}/ratings` - Actualizar el rating del usuario autenticado
+- `DELETE /courses/{id}/ratings` - Eliminar el rating del usuario autenticado (soft delete)
 - `GET /courses/{id}/ratings/stats` - Estadísticas (promedio, distribución)
 - `GET /courses/{id}/ratings/user/{user_id}` - Rating específico de usuario
 
@@ -77,8 +77,7 @@ claude-code/
 
 ### Favoritos
 - `GET /favorites` - Lista de cursos favoritos del usuario
-- `POST /favorites/{course_id}` - Agregar curso a favoritos
-- `DELETE /favorites/{course_id}` - Quitar curso de favoritos
+- `POST /favorites/toggle/{course_id}` - Agregar o quitar un curso de favoritos
 
 ### Progreso
 - `GET /progress` - Progreso del usuario en todos los cursos
@@ -115,7 +114,7 @@ yarn lint         # Linter
 
 ### Configuración Docker
 - **Usuario**: platziflix_user
-- **Password**: platziflix_password
+- **Password**: la define `POSTGRES_PASSWORD` en `Backend/.env` (no versionado)
 - **Database**: platziflix_db
 - **Puerto**: 5432
 
@@ -165,7 +164,7 @@ yarn lint         # Linter
 ### Backend
 - **Arquitectura**: Service Layer Pattern
 - **Dependency Injection**: FastAPI Dependencies
-- **Database**: Repository Pattern con SQLAlchemy
+- **Database**: SQLAlchemy usado desde los services
 
 ### Frontend
 - **Routing**: Next.js App Router
@@ -280,7 +279,7 @@ docker-compose ps
 docker-compose logs db
 
 # Intentar migración manual
-docker-compose exec api bash -c "cd /app && uv run alembic upgrade head"
+docker-compose exec api bash -c "cd /app && uv run alembic -c app/alembic.ini upgrade head"
 ```
 
 ### Frontend no conecta con Backend
@@ -317,5 +316,3 @@ cd Frontend && yarn test --clearCache
 - Documentación interactiva: http://localhost:8000/docs
 - Todas las respuestas son JSON
 - Autenticación JWT en headers: `Authorization: Bearer <token>`
-
-Esta memoria contiene toda la información necesaria para continuar el desarrollo del proyecto MindCode Academy.

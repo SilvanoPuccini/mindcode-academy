@@ -3,7 +3,7 @@ name: review-api
 description: Revisa endpoints de API siguiendo REST best practices
 ---
 
-Realiza una revisión exhaustiva de los endpoints de la API en `Backend/app/main.py`:
+Revisa los endpoints de la API en `Backend/app/main.py` y `Backend/app/routers/`:
 
 ## 1. REST Compliance
 
@@ -93,5 +93,3 @@ Genera un reporte en formato markdown con:
 - [ ] Address warnings
 - [ ] Implement recommended improvements
 ```
-
-Sé detallado y constructivo en tus observaciones.
